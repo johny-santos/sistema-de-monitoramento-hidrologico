@@ -9,21 +9,29 @@
 
 {% block content %}
 
-    <div class="container-fluid">
+    <div class="container-fluid text-center">
         <p class="text-muted">Acompanhe as informações das estações de monitoramento hidrológico.</p>
 
-        <div class="row g-3 mb-4">
-            <div class="col-6 col-lg-3">
-                <div class="card shadow-sm"><div class="card-body">
-                    <small class="text-muted">Estações</small>
-                    <h3 class="mb-0" id="total-estacoes">…</h3>
-                </div></div>
+        <div class="row g-3 mb-4 justify-content-center">
+            <div class="col-6 col-lg-3 text-center">
+                <div class="card shadow-sm bg-info">
+                    <div class="card-header text-center">
+                        <span class="text-white fw-bold"><i class="bi bi-droplet-fill"></i> Estações</span>
+                    </div>
+                    <div class="card-body">                     
+                        <h3 class="mb-0 text-white text-center" id="total-estacoes">…</h3>
+                    </div>
+                </div>
             </div>
-            <div class="col-6 col-lg-3">
-                <div class="card shadow-sm"><div class="card-body">
-                    <small class="text-muted">Observações registradas</small>
-                    <h3 class="mb-0" id="total-observacoes">…</h3>
-                </div></div>
+            <div class="col-6 col-lg-3 text-center">
+                <div class="card shadow-sm bg-warning">
+                    <div class="card-header text-center">
+                        <span class="text-white fw-bold"><i class="bi bi-clipboard-data-fill"></i> Observações registradas</span>
+                    </div>
+                    <div class="card-body">                    
+                        <h3 class="mb-0 text-white text-center" id="total-observacoes">…</h3>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -48,10 +56,17 @@
 
         <div class="card shadow-sm">
             <div class="card-body">
-                <h5>Última leitura por estação</h5>
+                <h5 class="text-center">Última leitura por estação</h5>
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead><tr><th>Estação</th><th>Rio</th><th>Nível</th><th>Chuva</th></tr></thead>
+                    <table class="table table-hover table-bordered table-condensed table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Estação</th>
+                                <th class="text-center">Rio</th>
+                                <th class="text-center">Nível</th>
+                                <th class="text-center">Chuva</th>
+                            </tr>
+                        </thead>
                         <tbody id="tabela-estacoes"></tbody>
                     </table>
                 </div>
