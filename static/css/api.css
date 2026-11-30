@@ -1,0 +1,135 @@
+/* Tema da página navegável da API (DRF), alinhado à identidade do HydroMonitor. */
+
+:root {
+    --primary-color: #2563eb;
+    --sidebar-bg: #102a43;
+    --background-color: #f4f7fb;
+    --text-color: #243447;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Barra superior */
+.navbar-inverse {
+    background: linear-gradient(120deg, #102a43 0%, #1d4ed8 100%);
+    border: 0;
+    border-bottom: 3px solid #38bdf8;
+    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.25);
+}
+
+.navbar-inverse .navbar-brand {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.navbar-inverse .navbar-brand small {
+    margin-left: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar-inverse .navbar-brand i {
+    color: #38bdf8;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: #dbeafe;
+    font-weight: 600;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > li > a:focus {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Trilha, títulos e blocos */
+.breadcrumb {
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.08);
+}
+
+.breadcrumb a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.page-header h1,
+#content-main h1 {
+    color: var(--sidebar-bg);
+    font-weight: 700;
+}
+
+.well,
+.request-info,
+.response-info {
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(16, 42, 67, 0.08);
+}
+
+pre.prettyprint {
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(16, 42, 67, 0.08);
+    padding: 16px 18px;
+}
+
+/* Botões */
+.btn-primary {
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+}
+
+.btn-default,
+.btn-success,
+.btn-danger,
+.btn-info {
+    border-radius: 8px;
+}
+
+/* Formulários e paginação */
+.form-control {
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.pagination > .active > a,
+.pagination > .active > a:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+}
+
+.pagination > li > a {
+    color: var(--primary-color);
+}
+
+footer,
+.footer {
+    color: #829ab1;
+}

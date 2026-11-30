@@ -1,0 +1,22 @@
+{% extends "drf_spectacular/swagger_ui.html" %}
+{% load static %}
+
+{% block head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons-1.13.2/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/docs.css' %}">
+{% endblock head %}
+
+{% block body %}
+    <header class="docs-bar">
+        <a class="docs-brand" href="{% url 'dashboard' %}"><i class="bi bi-water"></i> HydroNexo <span>Swagger</span></a>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'stations' %}">Estações</a>
+            <a href="{% url 'about' %}">Sobre</a>
+            <a href="{% url 'redoc' %}">ReDoc</a>
+            <a href="{% url 'schema' %}">Schema</a>
+        </nav>
+    </header>
+    {{ block.super }}
+{% endblock body %}

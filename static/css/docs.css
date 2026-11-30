@@ -1,0 +1,154 @@
+/* Tema das páginas de documentação (Swagger UI e ReDoc), alinhado ao HydroMonitor. */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Barra superior (Swagger) */
+.docs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 32px;
+    background: linear-gradient(120deg, #102a43 0%, #1d4ed8 100%);
+    border-bottom: 3px solid #38bdf8;
+    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.25);
+}
+
+.docs-brand {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.docs-brand i {
+    color: #38bdf8;
+}
+
+.docs-brand span {
+    margin-left: 6px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.docs-bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.docs-bar nav a {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #dbeafe;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.docs-bar nav a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+/* Botão flutuante (ReDoc) */
+.docs-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    padding: 10px 18px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    box-shadow: 0 6px 18px rgba(16, 42, 67, 0.35);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.docs-float:hover {
+    filter: brightness(1.1);
+    color: #fff;
+}
+
+/* Swagger UI */
+html body {
+    background: #f4f7fb;
+}
+
+.swagger-ui {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.swagger-ui .topbar {
+    display: none;
+}
+
+.swagger-ui .wrapper {
+    max-width: 1100px;
+}
+
+.swagger-ui .info {
+    margin: 36px 0 24px;
+    padding: 26px 30px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(16, 42, 67, 0.08);
+}
+
+.swagger-ui .info .title {
+    color: #102a43;
+    font-weight: 700;
+}
+
+.swagger-ui .scheme-container {
+    background: transparent;
+    box-shadow: none;
+    padding: 0 0 12px;
+}
+
+.swagger-ui .opblock-tag {
+    color: #102a43;
+    font-weight: 700;
+    border-bottom-color: #dbe4ee;
+}
+
+.swagger-ui .opblock {
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(16, 42, 67, 0.06);
+}
+
+.swagger-ui .opblock .opblock-summary-method {
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.swagger-ui .btn.authorize {
+    border-color: #2563eb;
+    color: #2563eb;
+    border-radius: 8px;
+}
+
+.swagger-ui .btn.authorize svg {
+    fill: #2563eb;
+}
+
+.swagger-ui .btn.execute {
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+.swagger-ui section.models {
+    border-radius: 12px;
+    border-color: #dbe4ee;
+    background: #fff;
+}

@@ -10,25 +10,33 @@
 {% block content %}
 
     <div class="container-fluid">
-        <p class="text-muted">Acompanhe as informações das estações de monitoramento hidrológico.</p>
-
-        <div class="row g-3 mb-4">
-            <div class="col-6 col-lg-3">
-                <div class="card shadow-sm"><div class="card-body">
-                    <small class="text-muted">Estações</small>
-                    <h3 class="mb-0" id="total-estacoes">…</h3>
-                </div></div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="card shadow-sm"><div class="card-body">
-                    <small class="text-muted">Observações registradas</small>
-                    <h3 class="mb-0" id="total-observacoes">…</h3>
-                </div></div>
+        <div class="hero-banner mb-4">
+            <div>
+                <h2 class="mb-1"><i class="bi bi-water"></i> HydroMonitor</h2>
+                <p class="mb-0">Acompanhe o nível dos rios e a precipitação das estações de monitoramento hidrológico.</p>
             </div>
         </div>
 
-        <h5 class="mb-3">Estações</h5>
-        <div class="row g-3 mb-4" id="cards-estacoes"></div>
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card"><div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <small class="text-muted">Estações</small>
+                        <h3 class="mb-0" id="total-estacoes">…</h3>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card stat-card"><div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-activity"></i></div>
+                    <div>
+                        <small class="text-muted">Observações registradas</small>
+                        <h3 class="mb-0" id="total-observacoes">…</h3>
+                    </div>
+                </div></div>
+            </div>
+        </div>
 
         <div class="card shadow-sm mb-4">
             <div class="card-body">

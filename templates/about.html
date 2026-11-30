@@ -1,58 +1,213 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Sobre o projeto | HydroMonitor{% endblock %}
 
 {% block page_heading %}
-    Informações gerais sobre o projeto e endpoints
+    Sobre o projeto
 {% endblock %}
 
 {% block content %}
 
     <div class="container-fluid">
 
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h5>HydroMonitor</h5>
-                <p class="mb-0">
-                    Sistema de monitoramento hidrológico acadêmico, feito com Python e Django. Exibe estações,
-                    observações de nível do rio (m) e precipitação (mm/h) por meio de gráficos.
-                    Os dados são sintéticos e servem apenas para demonstração.
-                </p>
-            </div>
-        </div>
+        <ul class="nav nav-pills about-tabs mb-4" id="abaSobre" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="aba-contexto" data-bs-toggle="tab" data-bs-target="#painel-contexto" type="button" role="tab" aria-controls="painel-contexto" aria-selected="true">
+                    <i class="bi bi-building"></i> Para empresas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="aba-api" data-bs-toggle="tab" data-bs-target="#painel-api" type="button" role="tab" aria-controls="painel-api" aria-selected="false">
+                    <i class="bi bi-braces"></i> API e endpoints
+                </button>
+            </li>
+        </ul>
 
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h5>Endpoints da API</h5>
-                <p class="text-muted">As consultas (GET) são públicas. Criar, alterar e excluir exige autenticação.</p>
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
-                        <tbody>
-                            <tr><td>GET</td><td><a href="/api/">/api/</a></td><td>Raiz da API</td></tr>
-                            <tr><td>GET</td><td><a href="/api/stations/">/api/stations/</a></td><td>Lista as estações (filtros <code>river</code>, <code>municipality</code>; <code>search</code>)</td></tr>
-                            <tr><td>GET</td><td><code>/api/stations/{id}/</code></td><td>Detalhe de uma estação, como <a href="/api/stations/EST-01/">EST-01</a></td></tr>
-                            <tr><td>GET</td><td><code>/api/stations/{id}/summary/</code></td><td>Estação, total de observações e última leitura de cada métrica (<a href="/api/stations/EST-01/summary/">exemplo</a>)</td></tr>
-                            <tr><td>GET</td><td><code>/api/stations/{id}/series/</code></td><td>Série histórica: <code>metric</code> (<code>level</code> ou <code>rain</code>) e <code>hours</code> (1 a 720) (<a href="/api/stations/EST-01/series/?metric=level&amp;hours=24">exemplo</a>)</td></tr>
-                            <tr><td>GET</td><td><a href="/api/observations/">/api/observations/</a></td><td>Lista as observações (filtros <code>station</code>, <code>metric</code>, <code>source</code>, <code>observed_after</code>, <code>observed_before</code>; <code>ordering</code>)</td></tr>
-                            <tr><td>GET</td><td><code>/api/observations/{id}/</code></td><td>Detalhe de uma observação</td></tr>
-                            <tr><td>POST, PUT, PATCH, DELETE</td><td><code>/api/stations/</code> e <code>/api/observations/</code></td><td>Escrita, com token ou sessão</td></tr>
-                            <tr><td>POST</td><td><code>/api/token/</code></td><td>Obtém o token de autenticação</td></tr>
-                        </tbody>
-                    </table>
+        <div class="tab-content">
+
+            <!-- ============ PARA EMPRESAS (apresentação de 10 minutos) ============ -->
+            <div class="tab-pane fade show active" id="painel-contexto" role="tabpanel" aria-labelledby="aba-contexto">
+
+                <div class="hero-banner mb-4">
+                    <div>
+                        <h2 class="mb-2"><i class="bi bi-water"></i> Rios e chuvas em um só lugar</h2>
+                        <p class="mb-0">
+                            O HydroMonitor reúne leituras de nível do rio e de chuva de várias estações,
+                            guarda o histórico e entrega tudo em um painel com gráficos e em uma API aberta.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <div class="card stat-card"><div class="card-body">
+                            <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
+                            <div><small class="text-muted">Estações monitoradas</small><h3 class="mb-0" id="sobre-estacoes">…</h3></div>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card stat-card"><div class="card-body">
+                            <div class="stat-icon stat-icon-obs"><i class="bi bi-activity"></i></div>
+                            <div><small class="text-muted">Observações registradas</small><h3 class="mb-0" id="sobre-observacoes">…</h3></div>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card stat-card"><div class="card-body">
+                            <div class="stat-icon stat-icon-rain"><i class="bi bi-droplet-half"></i></div>
+                            <div><small class="text-muted">Medidas acompanhadas</small><h3 class="mb-0 fs-5">Nível (m) e chuva (mm/h)</h3></div>
+                        </div></div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-lg-6">
+                        <div class="card pitch-card pitch-problem h-100"><div class="card-body">
+                            <span class="pitch-tag"><i class="bi bi-exclamation-triangle"></i> Problema</span>
+                            <h5>Dados de rio e chuva espalhados</h5>
+                            <p class="mb-0 text-muted">Sem padrão e sem histórico, fica difícil comparar pontos, perceber se o nível sobe ou desce e compartilhar os dados com outros sistemas.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="card pitch-card pitch-solution h-100"><div class="card-body">
+                            <span class="pitch-tag"><i class="bi bi-check2-circle"></i> Solução</span>
+                            <h5>Um painel e uma API para as mesmas leituras</h5>
+                            <p class="mb-0 text-muted">Estações e leituras padronizadas, histórico consultável, gráficos com tendência de elevação ou redução e integração por API.</p>
+                        </div></div>
+                    </div>
+                </div>
+
+                <h5 class="section-title">Como funciona</h5>
+                <div class="card mb-4"><div class="card-body">
+                    <ol class="steps">
+                        <li><span>1</span><div><strong>Estações medem</strong><br><small class="text-muted">Nível do rio e chuva, com data e hora.</small></div></li>
+                        <li><span>2</span><div><strong>Backend guarda</strong><br><small class="text-muted">Django e banco SQLite, sem leituras repetidas.</small></div></li>
+                        <li><span>3</span><div><strong>API entrega</strong><br><small class="text-muted">Dados em JSON, com filtros e séries históricas.</small></div></li>
+                        <li><span>4</span><div><strong>Painel mostra</strong><br><small class="text-muted">Gráficos, comparação entre estações e tendência.</small></div></li>
+                    </ol>
+                </div></div>
+
+                <h5 class="section-title">O que sua empresa ganha</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="card feature-card h-100"><div class="card-body">
+                            <div class="feature-icon"><i class="bi bi-eye"></i></div>
+                            <h6>Visão única</h6>
+                            <p class="mb-0 text-muted">Todas as estações comparadas no mesmo gráfico.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="card feature-card h-100"><div class="card-body">
+                            <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                            <h6>Tendência clara</h6>
+                            <p class="mb-0 text-muted">Indica se o nível está subindo, descendo ou estável.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="card feature-card h-100"><div class="card-body">
+                            <div class="feature-icon"><i class="bi bi-plug"></i></div>
+                            <h6>Integração fácil</h6>
+                            <p class="mb-0 text-muted">API aberta para consulta e envio de leituras com token.</p>
+                        </div></div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="card feature-card h-100"><div class="card-body">
+                            <div class="feature-icon"><i class="bi bi-book"></i></div>
+                            <h6>Documentada</h6>
+                            <p class="mb-0 text-muted">Swagger e ReDoc para testar cada endpoint.</p>
+                        </div></div>
+                    </div>
+                </div>
+
+                <div class="demo-cta mb-4">
+                    <div>
+                        <h5 class="mb-1">Veja funcionando</h5>
+                        <p class="mb-0">Dados de demonstração (sintéticos), com a mesma estrutura de um uso real.</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-light" href="{% url 'dashboard' %}"><i class="bi bi-grid"></i> Dashboard</a>
+                        <a class="btn btn-light" href="{% url 'stations' %}"><i class="bi bi-geo-alt"></i> Estações</a>
+                        <a class="btn btn-outline-light" href="{% url 'swagger-ui' %}"><i class="bi bi-braces"></i> API</a>
+                    </div>
+                </div>
+
+                <h5 class="section-title">Equipe</h5>
+                <div class="card mb-2"><div class="card-body">
+                    <p class="text-muted mb-3">Projeto acadêmico do Desafio de Monitoramento Hidrológico, proposto pela Cogmo Technology. Feito com Python, Django, Django REST Framework, Bootstrap e Chart.js.</p>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <div class="member-card">
+                                <div class="member-avatar">JS</div>
+                                <div class="member-info">
+                                    <strong>Johny Oliveira Santos</strong>
+                                    <a href="https://github.com/johny-santos" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> johny-santos</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="member-card">
+                                <div class="member-avatar">AO</div>
+                                <div class="member-info">
+                                    <strong>Ana Luisa Santos de Oliveira</strong>
+                                    <a href="https://github.com/Nalu006" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Nalu006</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="member-card">
+                                <div class="member-avatar">VS</div>
+                                <div class="member-info">
+                                    <strong>Victor Hugo da Silva Sousa</strong>
+                                    <a href="https://github.com/VictorHugodaSilvaSousa" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> VictorHugodaSilvaSousa</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div></div>
+            </div>
+
+            <!-- ============ API ============ -->
+            <div class="tab-pane fade" id="painel-api" role="tabpanel" aria-labelledby="aba-api">
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="section-title mt-0">Endpoints da API</h5>
+                        <p class="text-muted">As consultas (GET) são públicas. Criar, alterar e excluir exige autenticação.</p>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 endpoint-table">
+                                <thead><tr><th>Método</th><th>Rota</th><th>Descrição</th></tr></thead>
+                                <tbody>
+                                    <tr><td><span class="method get">GET</span></td><td><a href="/api/">/api/</a></td><td>Raiz da API</td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><a href="/api/stations/">/api/stations/</a></td><td>Lista as estações (filtros <code>river</code>, <code>municipality</code>; <code>search</code>)</td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><code>/api/stations/{id}/</code></td><td>Detalhe de uma estação, como <a href="/api/stations/EST-01/">EST-01</a></td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><code>/api/stations/{id}/summary/</code></td><td>Estação, total de observações e última leitura de cada métrica (<a href="/api/stations/EST-01/summary/">exemplo</a>)</td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><code>/api/stations/{id}/series/</code></td><td>Série histórica: <code>metric</code> (<code>level</code> ou <code>rain</code>) e <code>hours</code> (1 a 720) (<a href="/api/stations/EST-01/series/?metric=level&amp;hours=24">exemplo</a>)</td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><a href="/api/observations/">/api/observations/</a></td><td>Lista as observações (filtros <code>station</code>, <code>metric</code>, <code>source</code>, <code>observed_after</code>, <code>observed_before</code>; <code>ordering</code>)</td></tr>
+                                    <tr><td><span class="method get">GET</span></td><td><code>/api/observations/{id}/</code></td><td>Detalhe de uma observação</td></tr>
+                                    <tr><td><span class="method write">POST</span> <span class="method write">PUT</span> <span class="method write">PATCH</span> <span class="method del">DELETE</span></td><td><code>/api/stations/</code> e <code>/api/observations/</code></td><td>Escrita, com token ou sessão</td></tr>
+                                    <tr><td><span class="method write">POST</span></td><td><code>/api/token/</code></td><td>Obtém o token de autenticação</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="section-title mt-0">Documentação interativa</h5>
+                        <a class="btn btn-primary btn-sm me-2" href="/api/docs/"><i class="bi bi-braces"></i> Swagger UI</a>
+                        <a class="btn btn-primary btn-sm me-2" href="/api/redoc/"><i class="bi bi-book"></i> ReDoc</a>
+                        <a class="btn btn-outline-primary btn-sm" href="/api/schema/"><i class="bi bi-file-earmark-code"></i> Schema OpenAPI</a>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Documentação</h5>
-                <a class="btn btn-outline-primary btn-sm me-2" href="/api/docs/">Swagger UI</a>
-                <a class="btn btn-outline-primary btn-sm me-2" href="/api/redoc/">ReDoc</a>
-                <a class="btn btn-outline-primary btn-sm" href="/api/schema/">Schema OpenAPI</a>
-            </div>
         </div>
-
     </div>
 
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/hidro.js' %}"></script>
+    <script src="{% static 'js/about.js' %}"></script>
 {% endblock %}

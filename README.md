@@ -11,6 +11,7 @@ API REST em Python e Django para consultar estações fictícias e acompanhar le
 - [Como executar](#como-executar)
 - [Dados de demonstração](#dados-de-demonstração)
 - [Documentação da API](#documentação-da-api)
+- [Frontend](#frontend)
 - [Autenticação e permissões](#autenticação-e-permissões)
 - [Modelo de dados](#modelo-de-dados)
 - [Validação local](#validação-local)
@@ -164,6 +165,57 @@ Exemplo de consulta para [nível da estação EST-01 nas últimas 24 horas da s�
 ```
 
 A série retorna `400 Bad Request` para métrica ausente ou inválida e para janelas fora do intervalo aceito. Recursos inexistentes retornam `404 Not Found`. As observações importadas têm `source: "synthetic"`. O formato atual de `series/` contém apenas os metadados da consulta e os pontos.
+
+## Frontend
+
+Interface web integrada ao Django, sem projeto frontend separado e sem etapa de build. As páginas são renderizadas por Django Templates e buscam os dados na própria API REST.
+
+### Tecnologias do frontend
+
+| Tecnologia | Uso |
+| --- | --- |
+| Django Templates | Páginas com herança de `base.html` (menu, barra superior e rodapé) |
+| Bootstrap 5.3.9 e Bootstrap Icons | Layout responsivo, cards, tabelas, abas e ícones |
+| HTML5 e CSS3 | Estilo próprio em `static/css/` |
+| JavaScript puro | Consulta à API com `fetch` e atualização da tela |
+| Chart.js 4.4.7 | Gráficos de linha, servido como arquivo local em `static/vendor/chartjs/` |
+
+Não há Node.js, npm nem frameworks JavaScript. O backend não foi alterado.
+
+### Páginas
+
+| Rota | Conteúdo |
+| --- | --- |
+| `/dashboard/` | Indicadores, comparação do nível do rio entre estações e última leitura de cada uma |
+| `/stations/` | Cards das estações, com busca por nome, rio ou município |
+| `/station/<id>/` | Detalhe da estação: gráfico com filtros de métrica e período, tendência e últimas leituras |
+| `/about/` | Contexto do projeto para empresas e lista de endpoints |
+| `/admin/` | Login do administrador (Django Admin) |
+
+Os gráficos usam os endpoints `summary/` e `series/` da API. Quando não há observações, a interface mostra uma mensagem informativa.
+
+### Estrutura do frontend
+
+```text
+templates/
+├── base.html               # layout comum
+├── dashboard.html
+├── stations.html
+├── station_detail.html
+├── about.html
+├── admin/                  # tema do Django Admin
+├── rest_framework/         # tema da página navegável da API
+└── drf_spectacular/        # tema do Swagger e do ReDoc
+static/
+├── css/                    # style.css e temas (api, docs, admin)
+├── js/                     # hidro.js (comum) e um arquivo por página
+├── img/                    # fotos ilustrativas das estações e favicon
+└── vendor/chartjs/         # Chart.js
+```
+
+Para executar, siga [Como executar](#como-executar). Depois de `python manage.py runserver`, abra [`/dashboard/`](http://127.0.0.1:8000/dashboard/).
+
+> As fotos das estações são ilustrativas e os dados exibidos são sintéticos.
 
 ## Autenticação e permissões
 
