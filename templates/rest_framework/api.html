@@ -1,7 +1,7 @@
 {% extends "rest_framework/base.html" %}
 {% load static %}
 
-{% block title %}{% if name %}{{ name }} | {% endif %}API HydroMonitor{% endblock %}
+{% block title %}{% if name %}{{ name }} | {% endif %}API Hydro Nexo{% endblock %}
 
 {% block style %}
     {{ block.super }}
@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block branding %}
-    <a class="navbar-brand" href="{% url 'dashboard' %}"><i class="bi bi-water"></i> HydroNexo <small>API</small></a>
+    <a class="navbar-brand" href="{% url 'dashboard' %}"><i class="bi bi-water"></i> Hydro Nexo <small>API</small></a>
     <ul class="nav navbar-nav hidden-xs">
         <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
         <li><a href="{% url 'stations' %}">Estações</a></li>
