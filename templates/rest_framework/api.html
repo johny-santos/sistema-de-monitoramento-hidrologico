@@ -1,0 +1,20 @@
+{% extends "rest_framework/base.html" %}
+{% load static %}
+
+{% block title %}{% if name %}{{ name }} | {% endif %}API Hydro Nexo{% endblock %}
+
+{% block style %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons-1.13.2/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/api.css' %}">
+{% endblock %}
+
+{% block branding %}
+    <a class="navbar-brand" href="{% url 'dashboard' %}"><i class="bi bi-water"></i> Hydro Nexo <small>API</small></a>
+    <ul class="nav navbar-nav hidden-xs">
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'stations' %}">Estações</a></li>
+        <li><a href="{% url 'about' %}">Sobre</a></li>
+        <li><a href="{% url 'swagger-ui' %}">Swagger</a></li>
+    </ul>
+{% endblock %}

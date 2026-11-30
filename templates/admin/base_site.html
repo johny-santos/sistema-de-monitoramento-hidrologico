@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Hydro Nexo{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons-1.13.2/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin-tema.css' %}">
+{% endblock %}
+
+{% block branding %}
+    <div id="site-name"><a href="{% url 'admin:index' %}"><i class="bi bi-water"></i> Hydro Nexo <small>Administração</small></a></div>
+    {% if user.is_anonymous %}
+        {% include "admin/color_theme_toggle.html" %}
+    {% endif %}
+{% endblock %}
+
+{% block nav-global %}
+    <a class="voltar-site" href="{% url 'dashboard' %}"><i class="bi bi-arrow-left"></i> Voltar ao painel</a>
+{% endblock %}

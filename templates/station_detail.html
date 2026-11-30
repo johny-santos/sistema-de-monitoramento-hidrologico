@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Detalhes Da Estação | HydroMonitor{% endblock %}
+{% block title %}Detalhes Da Estação | Hydro Nexo{% endblock %}
 
 {% block page_heading %}
     Detalhamento da Estação
@@ -15,49 +15,46 @@
             <i class="bi bi-arrow-left"></i> Voltar às estações
         </a>
 
-        <h3 id="estacao-nome">Carregando…</h3>
-        <p class="text-muted"><i class="bi bi-geo-alt"></i> <span id="estacao-local"></span></p>
+        <div class="hero-station mb-4">
+            <img id="hero-img" alt="Foto ilustrativa da estação">
+            <div class="hero-station-text">
+                <h3 id="estacao-nome" class="mb-1">Carregando…</h3>
+                <p class="mb-0"><i class="bi bi-geo-alt"></i> <span id="estacao-local"></span></p>
+            </div>
+        </div>
 
         <div class="row g-3 mb-4">
             <div class="col-12 col-md-4">
-                <div class="card shadow-sm bg-primary">
-                    <div class="card-header text-center">
-                        <span class="text-white fw-bold"><i class="bi bi-rulers"></i> Último nível</span>
+                <div class="card stat-card"><div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-moisture"></i></div>
+                    <div>
+                        <small class="text-muted">Último nível</small>
+                        <h4 class="mb-0" id="ultimo-level">…</h4>
                     </div>
-                    
-                    <div class="card-body text-center">                        
-                        <h4 class="mb-0 text-white" id="ultimo-level">…</h4>
-                    </div>
-                </div>
+                </div></div>
             </div>
-
             <div class="col-12 col-md-4">
-                <div class="card shadow-sm bg-info">
-                    <div class="card-header text-center">
-                        <span class="text-white fw-bold"><i class="bi bi-cloud-rain-fill"></i> Última chuva</span>
+                <div class="card stat-card"><div class="card-body">
+                    <div class="stat-icon stat-icon-rain"><i class="bi bi-cloud-rain"></i></div>
+                    <div>
+                        <small class="text-muted">Última chuva</small>
+                        <h4 class="mb-0" id="ultimo-rain">…</h4>
                     </div>
-
-                    <div class="card-body text-center">                        
-                        <h4 class="mb-0 text-white" id="ultimo-rain">…</h4>
-                    </div>
-                </div>
+                </div></div>
             </div>
-            
             <div class="col-12 col-md-4">
-                <div class="card shadow-sm bg-secondary">
-                    <div class="card-header text-center">
-                        <span class="text-white fw-bold"><i class="bi bi-clipboard-data-fill"></i> Qtd. Observações</span>
+                <div class="card stat-card"><div class="card-body">
+                    <div class="stat-icon stat-icon-obs"><i class="bi bi-activity"></i></div>
+                    <div>
+                        <small class="text-muted">Observações registradas</small>
+                        <h4 class="mb-0" id="estacao-total">…</h4>
                     </div>
-
-                    <div class="card-body text-center">                        
-                        <h4 class="mb-0 text-white" id="estacao-total">…</h4>
-                    </div>
-                </div>
+                </div></div>
             </div>
         </div>
 
         <div class="card shadow-sm mb-4">
-            <div class="card-body text-center">
+            <div class="card-body">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <h5 class="mb-0">Histórico de observações <span id="tendencia" class="ms-2"></span></h5>
                     <div class="d-flex gap-2">
@@ -82,16 +79,11 @@
         </div>
 
         <div class="card shadow-sm">
-            <div class="card-body text-center">
+            <div class="card-body">
                 <h5>Últimas leituras da janela</h5>
                 <div class="table-responsive">
-                    <table class="table table-sm table-bordered table-striped table-condensed table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th>Data e hora</th>
-                                <th>Valor</th>
-                            </tr>
-                        </thead>
+                    <table class="table table-sm table-hover mb-0">
+                        <thead><tr><th>Data e hora</th><th>Valor</th></tr></thead>
                         <tbody id="tabela-leituras"></tbody>
                     </table>
                 </div>

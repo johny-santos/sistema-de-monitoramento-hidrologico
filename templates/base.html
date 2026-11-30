@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Monitoramento Hidrológico{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <!-- Bootstrap -->
     <link rel="stylesheet" href="{% static 'css/bootstrap-5.3.9-dist/css/bootstrap.min.css' %}">
     <!-- Bootstrap Icons -->
@@ -17,6 +18,9 @@
 </head>
 
 <body>
+    <noscript>
+        <div class="alert alert-warning m-0 rounded-0 text-center">Ative o JavaScript do navegador para ver os gráficos e os dados das estações.</div>
+    </noscript>
     <div class="app-shell">
 
         <!-- SIDEBAR -->
@@ -26,7 +30,7 @@
             <div class="offcanvas-header sidebar-mobile-header">
                 <div class="sidebar-brand">
                     <i class="bi bi-water"></i>
-                    <span>HydroNexo</span>
+                    <span>Hydro Nexo</span>
                 </div>
 
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar"></button>
@@ -38,7 +42,7 @@
                 <!-- Identidade -->
                 <div class="sidebar-brand d-none d-lg-flex">
                     <i class="bi bi-water"></i>
-                    <span>HydroNexo</span>
+                    <span>Hydro Nexo</span>
                 </div>
 
                 <div class="sidebar-section-label">
@@ -79,6 +83,17 @@
                     </a>
                 </nav>
 
+                <div class="sidebar-section-label">
+                    ADMINISTRAÇÃO
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="{% url 'admin:index' %}" class="sidebar-link">
+                        <i class="bi bi-shield-lock"></i>
+                        <span><b>{% if user.is_authenticated %}Painel administrativo{% else %}Login do administrador{% endif %}</b></span>
+                    </a>
+                </nav>
+
                 <!-- Rodapé -->
                 <div class="sidebar-footer">
                     <div class="sidebar-footer-icon">
@@ -86,7 +101,7 @@
                     </div>
 
                     <div>
-                        <strong>HydroNexo</strong>
+                        <strong>Hydro Nexo</strong>
                         <small>Sistema demonstrativo</small>
                     </div>
                 </div>
@@ -119,12 +134,41 @@
 
                 </div>
 
+                <!-- Acesso do administrador (login do Django Admin) -->
+                <div class="topbar-user d-flex align-items-center gap-2">
+                    {% if user.is_authenticated %}
+                        <span class="user-chip"><i class="bi bi-person-circle"></i> {{ user.get_username }}</span>
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'admin:index' %}"><i class="bi bi-shield-lock"></i> <span class="d-none d-md-inline">Admin</span></a>
+                        <form method="post" action="{% url 'admin:logout' %}" class="m-0">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'dashboard' %}">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Sair</span></button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-sm btn-primary btn-login" href="{% url 'admin:login' %}?next={{ request.path }}">
+                            <i class="bi bi-box-arrow-in-right"></i> <span class="d-none d-sm-inline">Entrar</span>
+                        </a>
+                    {% endif %}
+                </div>
+
             </header>
 
             <section class="page-content">
                 {% block content %}
                 {% endblock %}
             </section>
+
+            <footer class="site-footer">
+                <div>
+                    <strong><i class="bi bi-water"></i> Hydro Nexo</strong>
+                    <small>Projeto acadêmico · dados sintéticos para demonstração</small>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/Nalu006" target="_blank" rel="noopener noreferrer" aria-label="GitHub Nalu006"><i class="bi bi-github"></i> Nalu006</a>
+                    <a href="https://github.com/johny-santos" target="_blank" rel="noopener noreferrer" aria-label="GitHub johny-santos"><i class="bi bi-github"></i> johny-santos</a>
+                    <a href="https://github.com/VictorHugodaSilvaSousa" target="_blank" rel="noopener noreferrer" aria-label="GitHub VictorHugodaSilvaSousa"><i class="bi bi-github"></i> VictorHugodaSilvaSousa</a>
+                </div>
+            </footer>
 
         </main>
 

@@ -1,0 +1,34 @@
+{% extends "drf_spectacular/redoc.html" %}
+{% load static %}
+
+{# Sem fontes externas: usa a mesma fonte do restante do sistema. #}
+{% block head %}
+    <title>{{ title|default:"Redoc" }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons-1.13.2/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/docs.css' %}">
+    <style>
+      body { margin: 0; padding: 0; }
+    </style>
+{% endblock head %}
+
+{% block body %}
+    <a class="docs-float" href="{% url 'dashboard' %}"><i class="bi bi-arrow-left"></i> Hydro Nexo</a>
+    <div id="redoc-container"></div>
+    <script src="{{ redoc_standalone }}"></script>
+    <script>
+      Redoc.init("{{ schema_url }}", {
+        theme: {
+          colors: { primary: { main: '#2563eb' } },
+          typography: {
+            fontFamily: 'Arial, Helvetica, sans-serif',
+            headings: { fontFamily: 'Arial, Helvetica, sans-serif', fontWeight: '700' },
+            code: { fontFamily: 'Consolas, "Courier New", monospace' }
+          },
+          sidebar: { backgroundColor: '#102a43', textColor: '#cbd5e1', activeTextColor: '#ffffff', groupItems: { textTransform: 'uppercase' } },
+          rightPanel: { backgroundColor: '#0b1b2b' }
+        }
+      }, document.getElementById('redoc-container'));
+    </script>
+{% endblock body %}

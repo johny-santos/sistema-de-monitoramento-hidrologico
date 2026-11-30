@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Estações | HydroMonitor{% endblock %}
+{% block title %}Estações | Hydro Nexo{% endblock %}
 
 {% block page_heading %}
     Estações disponíveis
@@ -10,10 +10,19 @@
 {% block content %}
 
     <div class="container-fluid">
-        <p class="text-muted">Escolha uma estação para ver detalhes e informações de uma estação específica.</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <p class="text-muted mb-0">Escolha uma estação para ver detalhes e informações de uma estação específica.</p>
+            <div class="input-group search-box">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" id="busca" class="form-control" placeholder="Buscar por nome, rio ou município" aria-label="Buscar estações">
+            </div>
+        </div>
 
-        <div class="row g-3" id="stations-grid" data-image-base="{% static 'img/img/' %}">
-            <div class="col-12 text-muted">Carregando estações…</div>
+        <div class="row g-3" id="stations-grid">
+            <div class="col-12 col-md-6 col-xl-4"><div class="card h-100"><div class="card-body placeholder-glow">
+                <span class="placeholder col-12 mb-3" style="height: 150px;"></span>
+                <span class="placeholder col-7 mb-2"></span><span class="placeholder col-10 mb-2"></span><span class="placeholder col-6"></span>
+            </div></div></div>
         </div>
     </div>
 

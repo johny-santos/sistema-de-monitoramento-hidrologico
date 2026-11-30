@@ -1,11 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Ilustração fictícia de estação junto a um rio">
-  <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
-  <rect width="400" height="200" fill="url(#c)"/>
-  <circle cx="320" cy="48" r="22" fill="#fde68a"/>
-  <path d="M0 120 L90 70 L170 115 L250 60 L400 125 L400 200 L0 200Z" fill="#86efac"/>
-  <path d="M0 150 Q50 135 100 150 T200 150 T300 150 T400 150 L400 200 L0 200Z" fill="#2563eb"/>
-  <path d="M0 172 Q50 160 100 172 T200 172 T300 172 T400 172 L400 200 L0 200Z" fill="#1d4ed8"/>
-  <rect x="60" y="92" width="6" height="58" fill="#334155"/>
-  <rect x="42" y="82" width="42" height="18" rx="3" fill="#102a43"/>
-  <circle cx="63" cy="91" r="4" fill="#38bdf8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Ilustração fictícia de estação hidrológica junto a um rio, de dia">
+  <style>
+    .nuvem{animation:deriva 16s ease-in-out infinite alternate}
+    @keyframes deriva{from{transform:translateX(-12px)}to{transform:translateX(14px)}}
+    .pulso{transform-box:fill-box;transform-origin:center;animation:pulso 2s ease-in-out infinite}
+    @keyframes pulso{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.55;transform:scale(1.3)}}
+    .brilho{animation:brilho 3s ease-in-out infinite alternate}
+    @keyframes brilho{from{opacity:.4}to{opacity:1}}
+    .bandeira{transform-box:fill-box;transform-origin:left center;animation:bandeira 1.6s ease-in-out infinite alternate}
+    @keyframes bandeira{from{transform:scaleX(1)}to{transform:scaleX(.78)}}
+  </style>
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="0.6" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+    <linearGradient id="rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="serra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    <linearGradient id="relva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    <radialGradient id="sol" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fffbeb"/><stop offset="0.3" stop-color="#fde68a" stop-opacity="0.9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#0f172a" stop-opacity="0"/><stop offset="1" stop-color="#0f172a" stop-opacity="0.3"/></radialGradient>
+    <filter id="suave" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="agua" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.3" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55"/></filter>
+    <clipPath id="margem"><path d="M0 156 Q50 147 100 156 T200 156 T300 156 T400 156 L400 200 L0 200Z"/></clipPath>
+    <symbol id="pinheiro" viewBox="0 0 20 40"><rect x="9" y="30" width="2" height="10" fill="#78350f"/><path d="M10 0 L18 14 H13 L19 26 H1 L7 14 H2Z" fill="#166534"/><path d="M10 0 L18 14 H13 L10 8Z" fill="#15803d"/></symbol>
+  </defs>
+  <rect width="400" height="200" fill="url(#ceu)"/>
+  <!-- raios de luz -->
+  <g fill="#fffbeb" opacity="0.16"><path d="M318 46 L120 200 L170 200Z"/><path d="M318 46 L230 200 L285 200Z"/><path d="M318 46 L350 200 L398 200Z"/></g>
+  <circle cx="318" cy="46" r="62" fill="url(#sol)"/>
+  <circle cx="318" cy="46" r="15" fill="#fffbeb"/>
+  <!-- nuvens suaves -->
+  <g class="nuvem" fill="#fff" filter="url(#suave)" opacity="0.95">
+    <ellipse cx="78" cy="36" rx="38" ry="9"/><ellipse cx="102" cy="29" rx="24" ry="9"/><ellipse cx="58" cy="30" rx="16" ry="7"/>
+    <ellipse cx="206" cy="60" rx="28" ry="6"/><ellipse cx="224" cy="55" rx="16" ry="5"/>
+    <ellipse cx="372" cy="84" rx="22" ry="5" opacity="0.8"/>
+  </g>
+  <!-- pássaros -->
+  <g fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round">
+    <path d="M150 24 q5 -6 10 0 q5 -6 10 0"/><path d="M178 38 q4 -5 8 0 q4 -5 8 0"/><path d="M140 44 q3 -4 6 0 q3 -4 6 0"/>
+  </g>
+  <!-- serra distante com neve -->
+  <path d="M0 122 L58 64 L104 104 L168 46 L236 108 L306 58 L400 118 L400 200 L0 200Z" fill="url(#serra)"/>
+  <path d="M58 64 L72 78 L64 76 L58 84 L50 76 L44 78Z M168 46 L186 66 L176 64 L168 76 L158 64 L150 66Z M306 58 L320 72 L312 70 L306 80 L298 70 L292 72Z" fill="#f8fafc" opacity="0.92"/>
+  <path d="M168 46 L236 108 L190 108Z M306 58 L400 118 L330 118Z M58 64 L104 104 L66 104Z" fill="#0f172a" opacity="0.1"/>
+  <!-- névoa -->
+  <rect x="0" y="96" width="400" height="34" fill="#f0f9ff" opacity="0.28" filter="url(#suave)"/>
+  <!-- colinas -->
+  <path d="M0 136 Q70 104 150 130 T300 124 T400 132 L400 200 L0 200Z" fill="#22c55e"/>
+  <path d="M0 148 Q90 124 180 146 T400 140 L400 200 L0 200Z" fill="url(#relva)"/>
+  <!-- floresta de pinheiros -->
+  <g>
+    <use href="#pinheiro" x="2" y="104" width="16" height="32"/><use href="#pinheiro" x="14" y="110" width="14" height="28"/><use href="#pinheiro" x="26" y="106" width="16" height="32"/>
+    <use href="#pinheiro" x="330" y="102" width="18" height="36"/><use href="#pinheiro" x="346" y="108" width="14" height="28"/><use href="#pinheiro" x="360" y="100" width="18" height="38"/><use href="#pinheiro" x="376" y="108" width="16" height="32"/><use href="#pinheiro" x="388" y="104" width="14" height="30"/>
+  </g>
+  <!-- rio com textura -->
+  <path d="M0 156 Q50 147 100 156 T200 156 T300 156 T400 156 L400 200 L0 200Z" fill="url(#rio)"/>
+  <rect x="0" y="150" width="400" height="50" filter="url(#agua)" opacity="0.5" clip-path="url(#margem)"/>
+  <g class="brilho" fill="none" stroke="#dbeafe" stroke-width="1.3" stroke-linecap="round" opacity="0.8">
+    <path d="M28 172 q10 -4 20 0 t20 0"/><path d="M150 181 q10 -4 20 0 t20 0"/><path d="M268 170 q10 -4 20 0 t20 0"/><path d="M92 191 q10 -4 20 0 t20 0"/><path d="M330 188 q10 -4 20 0 t20 0"/>
+  </g>
+  <!-- juncos -->
+  <g stroke="#166534" stroke-width="1.4" stroke-linecap="round"><path d="M190 158 l-2 -14 M194 158 l1 -16 M198 158 l3 -13"/><path d="M60 158 l-2 -12 M64 158 l1 -14"/></g>
+  <!-- estação -->
+  <g>
+    <rect x="104" y="88" width="5" height="86" fill="#475569"/><rect x="104" y="88" width="2" height="86" fill="#64748b"/>
+    <rect x="86" y="96" width="42" height="24" rx="3" fill="#0f172a"/><rect x="86" y="96" width="42" height="4" rx="2" fill="#1e293b"/>
+    <rect x="90" y="102" width="15" height="14" rx="2" fill="#38bdf8"/><path d="M92 112 l4 -5 l3 3 l4 -6" fill="none" stroke="#0c4a6e" stroke-width="1.2"/>
+    <rect x="109" y="102" width="15" height="6" rx="1" fill="#22c55e"/><rect x="109" y="110" width="15" height="6" rx="1" fill="#facc15"/>
+    <path d="M76 82 L138 82 L130 68 L84 68Z" fill="#1e3a8a"/><path d="M84 68 L130 68 L134 74 L80 74Z" fill="#2563eb"/><path d="M96 68 L92 82 M107 68 L107 82 M118 68 L122 82" stroke="#93c5fd" stroke-width="0.9"/>
+    <line x1="106" y1="68" x2="106" y2="54" stroke="#475569" stroke-width="2"/><circle cx="106" cy="52" r="3" fill="#ef4444"/><circle class="pulso" cx="106" cy="52" r="6" fill="#ef4444" opacity="0.25"/>
+    <rect x="128" y="120" width="9" height="56" fill="#f8fafc" stroke="#334155" stroke-width="1"/>
+    <g stroke="#334155" stroke-width="1"><line x1="128" y1="128" x2="134" y2="128"/><line x1="128" y1="136" x2="134" y2="136"/><line x1="128" y1="144" x2="134" y2="144"/><line x1="128" y1="152" x2="134" y2="152"/></g>
+    <rect x="128" y="156" width="9" height="20" fill="#3b82f6" opacity="0.55"/>
+  </g>
+  <!-- veleiro no rio, com reflexo -->
+  <g>
+    <ellipse cx="248" cy="170" rx="16" ry="2.2" fill="#fff" opacity="0.28"/>
+    <g transform="translate(248 163)">
+      <path d="M-15 0 H15 L11 6 H-11Z" fill="#7c2d12"/><path d="M-15 0 H15" stroke="#fde68a" stroke-width="1"/>
+      <line x1="0" y1="-30" x2="0" y2="0" stroke="#475569" stroke-width="1.2"/>
+      <path d="M-1.5 -28 L-1.5 -2 L-13 -2Z" fill="#f8fafc"/><path d="M1.5 -24 L1.5 -2 L12 -2Z" fill="#e2e8f0"/>
+      <path d="M0 -30 l6 2 l-6 2Z" fill="#ef4444"/>
+    </g>
+  </g>
+  <!-- capim em primeiro plano -->
+  <g fill="#14532d">
+    <path d="M0 200 Q3 178 7 200Z M6 200 Q12 166 18 200Z M16 200 Q20 180 26 200Z M24 200 Q30 172 34 200Z"/>
+    <path d="M366 200 Q372 174 376 200Z M374 200 Q380 164 386 200Z M384 200 Q388 178 394 200Z M392 200 Q397 170 400 200Z"/>
+  </g>
+  <g fill="#166534" opacity="0.85"><path d="M12 200 Q16 182 20 200Z M378 200 Q383 180 388 200Z"/></g>
+  <rect width="400" height="200" fill="url(#vig)"/>
 </svg>
